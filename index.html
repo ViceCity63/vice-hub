@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICE HUB — GTA 6 Community</title>
+<style>
+  :root{
+    --pink:#FF2E97; --purple:#9D4EDD; --orange:#FF6B35;
+    --teal:#06D6A0; --bg:#0A0A1F; --card:rgba(255,255,255,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:var(--bg);color:#fff;overflow-x:hidden}
+  h1,h2,h3{font-weight:800;letter-spacing:1px;text-transform:uppercase}
+
+  /* NAVBAR */
+  nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;
+    justify-content:space-between;padding:18px 40px;
+    background:rgba(10,10,31,.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(157,78,221,.4)}
+  .logo{font-size:1.6rem;font-weight:900}
+  .logo span:first-child{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+  .logo span:last-child{color:var(--teal);text-shadow:0 0 12px var(--teal)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{background:none;border:none;color:#bbb;font-weight:700;font-size:.85rem;
+    padding:8px 14px;cursor:pointer;text-transform:uppercase;
+    border-radius:8px;transition:.3s;position:relative}
+  .tab:hover{color:#fff;text-shadow:0 0 10px var(--pink)}
+  .tab.active{color:#fff;background:rgba(255,46,151,.15);
+    box-shadow:0 0 15px rgba(255,46,151,.4)}
+  #search{padding:8px 14px;border-radius:20px;border:1px solid var(--purple);
+    background:rgba(0,0,0,.4);color:#fff;outline:none}
+
+  /* HERO */
+  .hero{height:60vh;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;position:relative;
+    background:linear-gradient(180deg,#2a0845 0%,var(--pink) 60%,var(--orange) 100%);
+    overflow:hidden}
+  .hero::after{content:'';position:absolute;bottom:0;width:100%;height:40%;
+    background:repeating-linear-gradient(transparent 0 38px,rgba(6,214,160,.4) 38px 40px),
+    repeating-linear-gradient(90deg,transparent 0 38px,rgba(6,214,160,.4) 38px 40px);
+    transform:perspective(300px) rotateX(60deg);transform-origin:bottom}
+  .hero h1{font-size:5rem;z-index:2}
+  .hero h1 span:first-child{color:#fff;text-shadow:0 0 25px var(--pink)}
+  .hero h1 span:last-child{color:#fff;text-shadow:0 0 25px var(--teal)}
+  .hero p{z-index:2;margin-top:12px;font-size:1.1rem;color:#ffe}
+
+  /* PAGES */
+  .page{display:none;padding:50px 40px;animation:fade .5s}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+  .section-title{font-size:2rem;margin-bottom:25px;
+    color:var(--teal);text-shadow:0 0 15px rgba(6,214,160,.5)}
+
+  /* CARDS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid rgba(157,78,221,.3);
+    border-radius:16px;padding:22px;backdrop-filter:blur(8px);transition:.3s}
+  .card:hover{transform:translateY(-6px);
+    border-color:var(--pink);box-shadow:0 0 25px rgba(255,46,151,.4)}
+  .card h3{color:var(--pink);margin-bottom:10px;font-size:1.1rem}
+  .card p{color:#ccc;font-size:.9rem;line-height:1.5}
+  .tag{display:inline-block;background:rgba(6,214,160,.2);color:var(--teal);
+    padding:3px 10px;border-radius:12px;font-size:.7rem;margin:6px 4px 0 0;font-weight:700}
+  .code-box{display:flex;justify-content:space-between;align-items:center;
+    background:rgba(0,0,0,.4);padding:10px 14px;border-radius:8px;margin-top:10px}
+  .code-box code{color:var(--orange);font-weight:700}
+  .copy{background:var(--purple);border:none;color:#fff;padding:5px 12px;
+    border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:700}
+  .copy:hover{box-shadow:0 0 12px var(--purple)}
+
+  /* SUBMIT BTN + MODAL */
+  .submit-btn{display:block;margin:30px auto 0;background:var(--pink);border:none;
+    color:#fff;padding:14px 34px;border-radius:30px;font-weight:800;cursor:pointer;
+    text-transform:uppercase;box-shadow:0 0 20px rgba(255,46,151,.5)}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);
+    z-index:200;justify-content:center;align-items:center}
+  .modal.open{display:flex}
+  .modal-box{background:#15152e;padding:30px;border-radius:16px;width:90%;max-width:420px;
+    border:1px solid var(--purple)}
+  .modal-box input,.modal-box textarea{width:100%;margin:8px 0;padding:10px;
+    border-radius:8px;border:1px solid var(--purple);background:rgba(0,0,0,.3);color:#fff}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:var(--teal);color:#000;padding:12px 24px;border-radius:30px;font-weight:800;
+    transition:.4s;z-index:300}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  footer{text-align:center;padding:30px;color:#888;font-size:.85rem;
+    border-top:1px solid rgba(157,78,221,.3);margin-top:40px}
+
+  @media(max-width:768px){.hero h1{font-size:2.8rem}nav{flex-direction:column;gap:12px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>VICE</span> <span>HUB</span></div>
+  <div class="tabs">
+    <button class="tab active" onclick="show('home',this)">Home</button>
+    <button class="tab" onclick="show('tips',this)">Tips & Tricks</button>
+    <button class="tab" onclick="show('cheats',this)">Cheats</button>
+    <button class="tab" onclick="show('eggs',this)">Easter Eggs</button>
+    <button class="tab" onclick="show('codes',this)">Codes</button>
+    <button class="tab" onclick="show('vehicles',this)">Vehicles</button>
+    <button class="tab" onclick="show('community',this)">Community</button>
+    <button class="tab" onclick="show('about',this)">About</button>
+  </div>
+  <input id="search" placeholder="🔍 Search..." onkeyup="searchAll(this.value)">
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="hero">
+    <h1><span>VICE</span> <span>HUB</span></h1>
+    <p>Your ultimate GTA 6 community for tips, cheats & secrets</p>
+  </div>
+  <h2 class="section-title" style="margin-top:40px">🔥 Trending Now</h2>
+  <div class="grid">
+    <div class="card"><h3>10 Beginner Tips</h3><p>Master the streets of Vice City fast with these essential survival tips.</p></div>
+    <div class="card"><h3>Fastest Cars</h3><p>Top speed rankings for every supercar in the game.</p></div>
+    <div class="card"><h3>Hidden Easter Egg</h3><p>A secret reference to Vice City's past hidden on the beach.</p></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="page">
+  <h2 class="section-title">Tips & Tricks</h2>
+  <div class="grid" id="tips-grid">
+    <div class="card"><h3>Make Money Fast</h3><p>Best early-game methods to stack cash quickly.</p><span class="tag">Money</span></div>
+    <div class="card"><h3>Win Every Shootout</h3><p>Cover, aim assist, and weapon-switch combat tricks.</p><span class="tag">Combat</span></div>
+    <div class="card"><h3>Lose the Cops</h3><p>How to drop your wanted level efficiently.</p><span class="tag">Survival</span></div>
+  </div>
+</section>
+
+<!-- CHEATS -->
+<section id="cheats" class="page">
+  <h2 class="section-title">Cheats</h2>
+  <div class="grid">
+    <div class="card"><h3>Full Health & Armor</h3>
+      <div class="code-box"><code>TURTLE</code><button class="copy" onclick="copyCode('TURTLE')">Copy</button></div>
+      <span class="tag">PS5</span><span class="tag">Xbox</span><span class="tag">PC</span></div>
+    <div class="card"><h3>Spawn Supercar</h3>
+      <div class="code-box"><code>COMET-X9</code><button class="copy" onclick="copyCode('COMET-X9')">Copy</button></div>
+      <span class="tag">PS5</span><span class="tag">Xbox</span></div>
+    <div class="card"><h3>Max Wanted Level</h3>
+      <div class="code-box"><code>FUGITIVE</code><button class="copy" onclick="copyCode('FUGITIVE')">Copy</button></div>
+      <span class="tag">PC</span></div>
+  </div>
+</section>
+
+<!-- EASTER EGGS -->
+<section id="eggs" class="page">
+  <h2 class="section-title">Easter Eggs</h2>
+  <div class="grid">
+    <div class="card"><h3>The Ghost of Vice Beach</h3><p>Visit the pier at midnight to see a mysterious figure.</p><span class="tag">📍 Vice Beach</span></div>
+    <div class="card"><h3>Hidden Arcade</h3><p>A retro arcade referencing classic Rockstar games.</p><span class="tag">📍 Downtown</span></div>
+  </div>
+</section>
+
+<!-- CODES -->
+<section id="codes" class="page">
+  <h2 class="section-title">Unlock Codes</h2>
+  <div class="grid">
+    <div class="card"><h3>Unlock All Outfits</h3>
+      <div class="code-box"><code>STYLE-99</code><button class="copy" onclick="copyCode('STYLE-99')">Copy</button></div></div>
+    <div class="card"><h3>Secret Garage</h3>
+      <div class="code-box"><code>VAULT-77</code><button class="copy" onclick="copyCode('VAULT-77')">Copy</button></div></div>
+  </div>
+</section>
+
+<!-- VEHICLES -->
+<section id="vehicles" class="page">
+  <h2 class="section-title">Vehicles</h2>
+  <div class="grid">
+    <div class="card"><h3>Comet X9</h3><p>Top Speed: 215mph • Class: Super • Price: $1.2M</p><span class="tag">Super</span></div>
+    <div class="card"><h3>Vice Cruiser</h3><p>Top Speed: 140mph • Class: Muscle • Price: $480K</p><span class="tag">Muscle</span></div>
+    <div class="card"><h3>Sand King XL</h3><p>Top Speed: 110mph • Class: Off-Road • Price: $320K</p><span class="tag">Off-Road</span></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="page">
+  <h2 class="section-title">Community</h2>
+  <div class="grid">
+    <div class="card"><h3>@NeonRider</h3><p>"Found a glitch to duplicate cars in the garage!" ⬆ 342</p></div>
+    <div class="card"><h3>@ViceQueen</h3><p>"Best route to escape 5-star wanted level." ⬆ 198</p></div>
+  </div>
+  <button class="submit-btn" onclick="openModal()">+ Share Your Tip</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2 class="section-title">About</h2>
+  <div class="card" style="max-width:600px;margin:auto">
+    <p>VICE HUB is a fan-made community platform for GTA 6 players to share tips, cheats, easter eggs and more. This is an unofficial fan site, not affiliated with Rockstar Games.</p>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 style="color:var(--pink);margin-bottom:10px">Share Your Tip</h3>
+    <input placeholder="Your username">
+    <input placeholder="Title">
+    <textarea rows="4" placeholder="Your tip, cheat, or secret..."></textarea>
+    <button class="submit-btn" onclick="submitTip()">Submit</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied! ✅</div>
+
+<footer>🌴 VICE HUB © 2025 — Unofficial GTA 6 Fan Site. Not affiliated with Rockstar Games. 🌴</footer>
+
+<script>
+  function show(id,btn){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function copyCode(code){
+    navigator.clipboard.writeText(code);
+    showToast('Copied: '+code+' ✅');
+  }
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2000);
+  }
+  function openModal(){document.getElementById('modal').classList.add('open')}
+  function submitTip(){
+    document.getElementById('modal').classList.remove('open');
+    showToast('Thanks for sharing! 🎉');
+  }
+  function searchAll(q){
+    q=q.toLowerCase();
+    document.querySelectorAll('.card').forEach(c=>{
+      c.style.display=c.textContent.toLowerCase().includes(q)?'block':'none';
+    });
+  }
+  // close modal on outside click
+  document.getElementById('modal').addEventListener('click',e=>{
+    if(e.target.id==='modal')e.target.classList.remove('open');
+  });
+</script>
+</body>
+</html>
